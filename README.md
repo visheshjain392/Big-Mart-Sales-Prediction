@@ -1,71 +1,26 @@
-# Big-Mart-Sales-Prediction
-Big Mart Sales Prediction uses machine learning to forecast product sales based on historical data. With libraries like NumPy, Pandas, Matplotlib, Seaborn, XGBoost, and Scikit-learn, the project involves data preprocessing, visualization, and building a predictive model.
+# Big Mart Sales Prediction
 
-# 🛒 Big Mart Sales Prediction
+An exploratory retail machine-learning notebook that uses product and outlet features to estimate `Item_Outlet_Sales` with XGBoost regression. This is a learning and portfolio demonstration, not a production forecast or validated sales-planning tool.
 
-## 📌 Overview
-This project aims to predict the sales of products across Big Mart outlets using machine learning. By leveraging historical sales data, we build a regression model that forecasts `Item_Outlet_Sales`, helping improve decision-making in retail operations.
+[Open the notebook in Colab](https://colab.research.google.com/github/visheshjain392/Big-Mart-Sales-Prediction/blob/main/Big_Mart_Sales_Prediction.ipynb)
 
-## 📊 Dataset
-The dataset includes:
-- Product features: Item Type, MRP, Weight, etc.
-- Outlet features: Size, Type, Establishment Year
-- Target: `Item_Outlet_Sales`
+## Data and setup
 
-## 🛠️ Libraries Used
-```python
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import train_test_split
-from xgboost import XGBRegressor
-from sklearn import metrics
-🔍 Workflow
-Data Loading (Google Colab, via uploaded CSV or Google Drive)
+The notebook expects one CSV at `/content/big_mart_data.csv`, containing product identifiers, weight, fat content, visibility, item type, MRP, outlet identifier, establishment year, size, location type, outlet type and `Item_Outlet_Sales`.
 
-Exploratory Data Analysis (EDA)
+The repository does not include the CSV. Obtain a dataset you are authorized to use. The notebook uses NumPy, pandas, Matplotlib, seaborn, scikit-learn and XGBoost. Upload the CSV and run cells in order in a compatible Colab environment; dependency versions are not pinned.
 
-Handling Missing Values & Encoding Categorical Data
+## Workflow
 
-Splitting the Dataset
+1. Inspect and visualize the data.
+2. Fill missing item weight with the mean and missing outlet size using the mode by outlet type; normalize fat-content labels.
+3. Encode categorical features, separate the sales target and randomly split records 80/20 (`random_state=2`).
+4. Fit `XGBRegressor()` and report training and holdout R² scores (multiplied by 100 in the notebook). RMSE is not currently calculated.
 
-Model Training using XGBoost
+## Evaluation limitations and next steps
 
-Evaluation using RMSE and R² Score
+The current preprocessing is fitted before the split, so holdout feature information influences training preprocessing. Fit preprocessing only on training data, handle unseen categories, add RMSE/MAE alongside R² and compare against a simple baseline. A random record split does not verify future-date or unseen-outlet performance. Use a split appropriate to the intended prediction task and document dataset provenance, dependency versions and reproducible metrics before relying on the model.
 
-📈 Model Used
-XGBoost Regressor: Chosen for its high performance in regression tasks and ability to handle non-linear data well.
+No production performance, sales improvement or independently reproduced model metric is established by this notebook.
 
-📎 How to Use (on Google Colab)
-Upload the dataset (train.csv, test.csv)
-
-Run each cell in the notebook sequentially
-
-Get predictions and evaluation metrics
-
-📉 Evaluation Metrics
-Root Mean Squared Error (RMSE)
-
-R² Score
-
-📚 Result
-Achieved a reliable model with optimized performance for predicting item sales at various outlets.
-
-✅ Future Improvements
-Hyperparameter tuning
-
-Feature engineering
-
-Ensemble models
-
-Made with ❤️ in Google Colab
-
-yaml
-Copy
-Edit
-
----
-
-Let me know if you want to include sample outputs, data download links, or how to connect Google Drive
+See [scikit-learn's guidance on data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) for the evaluation principle.
